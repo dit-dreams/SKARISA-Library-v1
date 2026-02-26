@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Perpustakaan Skarisa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Perpus Skarisa</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="kelas.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Kelas</span>
+                </a>
+                <a href="data.html" class="menu-item">
+                    <i class="fas fa-database"></i>
+                    <span>Data</span>
+                </a>
+                <a href="peminjaman.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span>Peminjaman</span>
+                </a>
+                <a href="kartu-anggota.html" class="menu-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>Kartu Anggota</span>
+                </a>
+                <a href="riwayat.html" class="menu-item">
+                    <i class="fas fa-history"></i>
+                    <span>Riwayat</span>
+                </a>
+                <a href="laporan.html" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Laporan</span>
+                </a>
+                <a href="pengaturan.html" class="menu-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="akun.html" class="menu-item">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Akun Saya</span>
+                </a>
+                <a href="#" id="logoutBtn" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Pengaturan Aplikasi</h1>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userDisplay"></span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="settings-container">
+                    <div class="settings-menu">
+                        <button class="settings-menu-item active" data-setting="umum">
+                            <i class="fas fa-sliders-h"></i> Umum
+                        </button>
+                        <button class="settings-menu-item" data-setting="perpustakaan">
+                            <i class="fas fa-book"></i> Perpustakaan
+                        </button>
+                        <button class="settings-menu-item" data-setting="peminjaman">
+                            <i class="fas fa-clock"></i> Peminjaman
+                        </button>
+                        <button class="settings-menu-item" data-setting="notifikasi">
+                            <i class="fas fa-bell"></i> Notifikasi
+                        </button>
+                        <button class="settings-menu-item" data-setting="backup">
+                            <i class="fas fa-database"></i> Backup & Restore
+                        </button>
+                    </div>
+                    
+                    <div class="settings-content">
+                        <!-- Pengaturan Umum -->
+                        <div class="settings-pane active" id="setting-umum">
+                            <h3>Pengaturan Umum</h3>
+                            
+                            <div class="form-group">
+                                <label for="namaSekolah">Nama Sekolah</label>
+                                <input type="text" id="namaSekolah" value="SMK Swasta Skarisa">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="alamatSekolah">Alamat Sekolah</label>
+                                <textarea id="alamatSekolah" rows="3">Jl. Pendidikan No. 123, Jakarta</textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="teleponSekolah">Telepon</label>
+                                <input type="text" id="teleponSekolah" value="(021) 1234567">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="emailSekolah">Email</label>
+                                <input type="email" id="emailSekolah" value="info@skarisasmk.sch.id">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="logoPerpus">Logo Perpustakaan</label>
+                                <input type="file" id="logoPerpus" accept="image/*">
+                            </div>
+                        </div>
+                        
+                        <!-- Pengaturan Perpustakaan -->
+                        <div class="settings-pane" id="setting-perpustakaan">
+                            <h3>Pengaturan Perpustakaan</h3>
+                            
+                            <div class="form-group">
+                                <label for="namaPerpustakaan">Nama Perpustakaan</label>
+                                <input type="text" id="namaPerpustakaan" value="Perpustakaan Skarisa">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="kepalaPerpus">Kepala Perpustakaan</label>
+                                <input type="text" id="kepalaPerpus" value="Dr. Siti Aminah, M.Pd">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petugasPerpus">Petugas Perpustakaan</label>
+                                <input type="text" id="petugasPerpus" value="Ahmad Fauzi, S.Kom">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="maxPinjam">Maksimal Peminjaman per Anggota</label>
+                                <input type="number" id="maxPinjam" min="1" value="3">
+                            </div>
+                        </div>
+                        
+                        <!-- Pengaturan Peminjaman -->
+                        <div class="settings-pane" id="setting-peminjaman">
+                            <h3>Pengaturan Peminjaman</h3>
+                            
+                            <div class="form-group">
+                                <label for="lamaPinjam">Lama Peminjaman (Hari)</label>
+                                <input type="number" id="lamaPinjam" min="1" value="7">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dendaPerHari">Denda Keterlambatan per Hari (Rp)</label>
+                                <input type="number" id="dendaPerHari" min="0" value="1000">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="toleransiKeterlambatan">Toleransi Keterlambatan (Hari)</label>
+                                <input type="number" id="toleransiKeterlambatan" min="0" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="batasiHariLibur" checked>
+                                    Batasi peminjaman pada hari libur
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Pengaturan Notifikasi -->
+                        <div class="settings-pane" id="setting-notifikasi">
+                            <h3>Pengaturan Notifikasi</h3>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="notifEmail" checked>
+                                    Kirim notifikasi via Email
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="notifWhatsapp" checked>
+                                    Kirim notifikasi via WhatsApp
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="notifPengembalian" checked>
+                                    Notifikasi pengembalian H-1
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="notifKeterlambatan" checked>
+                                    Notifikasi keterlambatan
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Backup & Restore -->
+                        <div class="settings-pane" id="setting-backup">
+                            <h3>Backup & Restore Data</h3>
+                            
+                            <div class="backup-actions">
+                                <button class="btn-primary" id="backupDataBtn">
+                                    <i class="fas fa-download"></i> Backup Data
+                                </button>
+                                
+                                <button class="btn-success" id="restoreDataBtn">
+                                    <i class="fas fa-upload"></i> Restore Data
+                                </button>
+                                
+                                <button class="btn-danger" id="resetDataBtn">
+                                    <i class="fas fa-trash"></i> Reset Semua Data
+                                </button>
+                            </div>
+                            
+                            <div class="info-box">
+                                <i class="fas fa-info-circle"></i>
+                                <p>Backup akan menyimpan semua data dalam format JSON. Restore akan mengembalikan data dari file backup.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-actions">
+                            <button class="btn-primary" id="simpanPengaturan">
+                                <i class="fas fa-save"></i> Simpan Pengaturan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/pengaturan.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Perpustakaan Skarisa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Perpus Skarisa</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="kelas.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Kelas</span>
+                </a>
+                <a href="data.html" class="menu-item">
+                    <i class="fas fa-database"></i>
+                    <span>Data</span>
+                </a>
+                <a href="peminjaman.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span>Peminjaman</span>
+                </a>
+                <a href="kartu-anggota.html" class="menu-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>Kartu Anggota</span>
+                </a>
+                <a href="riwayat.html" class="menu-item">
+                    <i class="fas fa-history"></i>
+                    <span>Riwayat</span>
+                </a>
+                <a href="laporan.html" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Laporan</span>
+                </a>
+                <a href="pengaturan.html" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="akun.html" class="menu-item">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Akun Saya</span>
+                </a>
+                <a href="#" id="logoutBtn" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userDisplay"></span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalBuku">0</h3>
+                            <p>Total Buku</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalAnggota">0</h3>
+                            <p>Total Anggota</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="bukuDipinjam">0</h3>
+                            <p>Buku Dipinjam</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pengembalianHariIni">0</h3>
+                            <p>Pengembalian Hari Ini</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Buku Terbaru</h3>
+                            <a href="data.html">Lihat Semua</a>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Judul</th>
+                                        <th>Pengarang</th>
+                                        <th>Stok</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bukuTerbaruList">
+                                    <tr>
+                                        <td colspan="3" class="text-center">Memuat data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Peminjaman Aktif</h3>
+                            <a href="peminjaman.html">Lihat Semua</a>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Peminjam</th>
+                                        <th>Buku</th>
+                                        <th>Tgl Kembali</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="peminjamanAktifList">
+                                    <tr>
+                                        <td colspan="3" class="text-center">Memuat data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

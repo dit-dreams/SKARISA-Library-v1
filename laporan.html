@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Perpustakaan Skarisa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Perpus Skarisa</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="kelas.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Kelas</span>
+                </a>
+                <a href="data.html" class="menu-item">
+                    <i class="fas fa-database"></i>
+                    <span>Data</span>
+                </a>
+                <a href="peminjaman.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span>Peminjaman</span>
+                </a>
+                <a href="kartu-anggota.html" class="menu-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>Kartu Anggota</span>
+                </a>
+                <a href="riwayat.html" class="menu-item">
+                    <i class="fas fa-history"></i>
+                    <span>Riwayat</span>
+                </a>
+                <a href="laporan.html" class="menu-item active">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Laporan</span>
+                </a>
+                <a href="pengaturan.html" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="akun.html" class="menu-item">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Akun Saya</span>
+                </a>
+                <a href="#" id="logoutBtn" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Laporan Perpustakaan</h1>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userDisplay"></span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="laporan-grid">
+                    <div class="laporan-card">
+                        <div class="laporan-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="laporan-info">
+                            <h3>Laporan Buku</h3>
+                            <p>Laporan data buku perpustakaan</p>
+                            <div class="laporan-actions">
+                                <button class="btn-success" onclick="cetakLaporan('buku')">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                                <button class="btn-primary" onclick="downloadLaporan('buku')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="laporan-card">
+                        <div class="laporan-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="laporan-info">
+                            <h3>Laporan Anggota</h3>
+                            <p>Laporan data anggota perpustakaan</p>
+                            <div class="laporan-actions">
+                                <button class="btn-success" onclick="cetakLaporan('anggota')">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                                <button class="btn-primary" onclick="downloadLaporan('anggota')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="laporan-card">
+                        <div class="laporan-icon">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <div class="laporan-info">
+                            <h3>Laporan Peminjaman</h3>
+                            <p>Laporan data peminjaman buku</p>
+                            <div class="laporan-actions">
+                                <button class="btn-success" onclick="cetakLaporan('peminjaman')">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                                <button class="btn-primary" onclick="downloadLaporan('peminjaman')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="laporan-card">
+                        <div class="laporan-icon">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <div class="laporan-info">
+                            <h3>Laporan Pengembalian</h3>
+                            <p>Laporan data pengembalian buku</p>
+                            <div class="laporan-actions">
+                                <button class="btn-success" onclick="cetakLaporan('pengembalian')">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                                <button class="btn-primary" onclick="downloadLaporan('pengembalian')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="laporan-card">
+                        <div class="laporan-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="laporan-info">
+                            <h3>Laporan Keterlambatan</h3>
+                            <p>Laporan data keterlambatan pengembalian</p>
+                            <div class="laporan-actions">
+                                <button class="btn-success" onclick="cetakLaporan('terlambat')">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                                <button class="btn-primary" onclick="downloadLaporan('terlambat')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="laporan-card">
+                        <div class="laporan-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="laporan-info">
+                            <h3>Laporan Statistik</h3>
+                            <p>Laporan statistik perpustakaan</p>
+                            <div class="laporan-actions">
+                                <button class="btn-success" onclick="cetakLaporan('statistik')">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                                <button class="btn-primary" onclick="downloadLaporan('statistik')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preview Laporan -->
+                <div class="card" style="margin-top: 20px; display: none;" id="previewLaporan">
+                    <div class="card-header">
+                        <h3 id="previewTitle">Preview Laporan</h3>
+                    </div>
+                    <div class="card-body" id="previewContent">
+                        <!-- Konten preview akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/laporan.js"></script>
+</body>
+</html>

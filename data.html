@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data - Perpustakaan Skarisa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Perpus Skarisa</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="kelas.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Kelas</span>
+                </a>
+                <a href="data.html" class="menu-item active">
+                    <i class="fas fa-database"></i>
+                    <span>Data</span>
+                </a>
+                <a href="peminjaman.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span>Peminjaman</span>
+                </a>
+                <a href="kartu-anggota.html" class="menu-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>Kartu Anggota</span>
+                </a>
+                <a href="riwayat.html" class="menu-item">
+                    <i class="fas fa-history"></i>
+                    <span>Riwayat</span>
+                </a>
+                <a href="laporan.html" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Laporan</span>
+                </a>
+                <a href="pengaturan.html" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="akun.html" class="menu-item">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Akun Saya</span>
+                </a>
+                <a href="#" id="logoutBtn" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Manajemen Data</h1>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userDisplay"></span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="tab-container">
+                    <div class="tab-header">
+                        <button class="tab-btn active" data-tab="buku">Data Buku</button>
+                        <button class="tab-btn" data-tab="anggota">Data Anggota</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-buku">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Daftar Buku</h3>
+                                <button class="btn-primary" id="tambahBukuBtn">
+                                    <i class="fas fa-plus"></i> Tambah Buku
+                                </button>
+                            </div>
+                            
+                            <div class="card-body">
+                                <div class="search-box">
+                                    <input type="text" id="searchBuku" placeholder="Cari buku...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Kode Buku</th>
+                                            <th>Judul</th>
+                                            <th>Pengarang</th>
+                                            <th>Penerbit</th>
+                                            <th>Tahun</th>
+                                            <th>Stok</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bukuList">
+                                        <tr>
+                                            <td colspan="8" class="text-center">Memuat data...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-anggota">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Daftar Anggota</h3>
+                                <button class="btn-primary" id="tambahAnggotaBtn">
+                                    <i class="fas fa-plus"></i> Tambah Anggota
+                                </button>
+                            </div>
+                            
+                            <div class="card-body">
+                                <div class="search-box">
+                                    <input type="text" id="searchAnggota" placeholder="Cari anggota...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>NIS/NIP</th>
+                                            <th>Nama</th>
+                                            <th>Kelas</th>
+                                            <th>Jenis</th>
+                                            <th>No. Telp</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="anggotaList">
+                                        <tr>
+                                            <td colspan="7" class="text-center">Memuat data...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Buku -->
+    <div id="bukuModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="bukuModalTitle">Tambah Buku</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="bukuForm">
+                    <input type="hidden" id="bukuId">
+                    
+                    <div class="form-group">
+                        <label for="kodeBuku">Kode Buku</label>
+                        <input type="text" id="kodeBuku" required placeholder="Contoh: BK-001">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="judulBuku">Judul Buku</label>
+                        <input type="text" id="judulBuku" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pengarang">Pengarang</label>
+                        <input type="text" id="pengarang" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="penerbit">Penerbit</label>
+                        <input type="text" id="penerbit" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tahunTerbit">Tahun Terbit</label>
+                        <input type="number" id="tahunTerbit" required min="1900" max="2025">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stokBuku">Stok</label>
+                        <input type="number" id="stokBuku" required min="0" value="1">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="batalBukuModal">Batal</button>
+                <button class="btn-primary" id="simpanBuku">Simpan</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Anggota -->
+    <div id="anggotaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="anggotaModalTitle">Tambah Anggota</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="anggotaForm">
+                    <input type="hidden" id="anggotaId">
+                    
+                    <div class="form-group">
+                        <label for="nomorInduk">NIS/NIP</label>
+                        <input type="text" id="nomorInduk" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="namaAnggota">Nama Lengkap</label>
+                        <input type="text" id="namaAnggota" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kelasAnggota">Kelas</label>
+                        <select id="kelasAnggota" required>
+                            <option value="">Pilih Kelas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jenisAnggota">Jenis Anggota</label>
+                        <select id="jenisAnggota" required>
+                            <option value="Siswa">Siswa</option>
+                            <option value="Guru">Guru</option>
+                            <option value="Staff">Staff</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="noTelp">No. Telepon</label>
+                        <input type="text" id="noTelp" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="alamat">Alamat</label>
+                        <textarea id="alamat" rows="3" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="batalAnggotaModal">Batal</button>
+                <button class="btn-primary" id="simpanAnggota">Simpan</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/data.js"></script>
+</body>
+</html>

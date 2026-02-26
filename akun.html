@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akun Saya - Perpustakaan Skarisa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Perpus Skarisa</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="kelas.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Kelas</span>
+                </a>
+                <a href="data.html" class="menu-item">
+                    <i class="fas fa-database"></i>
+                    <span>Data</span>
+                </a>
+                <a href="peminjaman.html" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span>Peminjaman</span>
+                </a>
+                <a href="kartu-anggota.html" class="menu-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>Kartu Anggota</span>
+                </a>
+                <a href="riwayat.html" class="menu-item">
+                    <i class="fas fa-history"></i>
+                    <span>Riwayat</span>
+                </a>
+                <a href="laporan.html" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Laporan</span>
+                </a>
+                <a href="pengaturan.html" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="akun.html" class="menu-item active">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Akun Saya</span>
+                </a>
+                <a href="#" id="logoutBtn" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Akun Saya</h1>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userDisplay"></span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-title">
+                            <h2 id="profileNama">Loading...</h2>
+                            <p id="profileUsername">@loading</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Informasi Akun</h3>
+                                <button class="btn-primary" id="editProfilBtn">
+                                    <i class="fas fa-edit"></i> Edit Profil
+                                </button>
+                            </div>
+                            
+                            <div class="card-body">
+                                <table class="profile-table">
+                                    <tr>
+                                        <th>Nama Lengkap</th>
+                                        <td id="detailNama">-</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Username</th>
+                                        <td id="detailUsername">-</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Email</th>
+                                        <td id="detailEmail">-</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Role</th>
+                                        <td id="detailRole">-</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Terdaftar Sejak</th>
+                                        <td id="detailTerdaftar">-</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Terakhir Login</th>
+                                        <td id="detailLastLogin">-</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Ubah Password</h3>
+                            </div>
+                            
+                            <div class="card-body">
+                                <form id="ubahPasswordForm">
+                                    <div class="form-group">
+                                        <label for="passwordLama">Password Lama</label>
+                                        <input type="password" id="passwordLama" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="passwordBaru">Password Baru</label>
+                                        <input type="password" id="passwordBaru" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="konfirmasiPasswordBaru">Konfirmasi Password Baru</label>
+                                        <input type="password" id="konfirmasiPasswordBaru" required>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn-primary">
+                                        <i class="fas fa-key"></i> Ubah Password
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Edit Profil -->
+    <div id="editProfilModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profil</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editProfilForm">
+                    <div class="form-group">
+                        <label for="editNama">Nama Lengkap</label>
+                        <input type="text" id="editNama" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="batalEditProfil">Batal</button>
+                <button class="btn-primary" id="simpanEditProfil">Simpan</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/akun.js"></script>
+</body>
+</html>
